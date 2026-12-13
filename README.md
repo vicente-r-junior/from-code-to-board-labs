@@ -37,14 +37,20 @@ Guides act **before** the agent works. Sensors check **after**. Keys and review 
 
 ---
 
+## The running case: a B2B collections agent
+
+Instead of a new toy every week, there is one agent that grows: [`collections-agent/`](collections-agent/).
+A B2B company has overdue invoices; the agent drafts the message and proposes a payment plan inside a policy.
+Each week adds a layer, the way you would build it for a real client: harness, evals, tools and MCP, RAG, context…
+
 ## How this repo is organized
 
 ```text
+collections-agent/            the agent that grows week by week (git tags: week-01, week-02…)
 week-01-harness/              one folder per week
   README.md                   the week in one page: the idea, the five days, the sources
   day1-guardrail/             one folder per day (one short = one lab)
-    README.md                 the idea · how to run it · what I saw when I ran it
-    ...                       the minimum code to see it work
+    README.md                 the idea · how to run it · what I saw (the code lives in collections-agent/)
 ```
 
 Every lab follows the same three steps:
@@ -57,7 +63,7 @@ Every lab follows the same three steps:
 
 | Week | Topic | What you will learn | Status |
 |---|---|---|---|
-| 01 | [Harness](week-01-harness/) | the four parts above, one per day | outline, code coming |
+| 01 | [Harness](week-01-harness/) | the four parts above, one per day, on the collections agent | labs ready, runs in progress |
 
 ## What you need
 

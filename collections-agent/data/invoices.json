@@ -1,0 +1,7 @@
+[
+  { "id": "INV-1042", "customer": "Northwind Logistics", "amountCents": 1250000, "daysOverdue": 34, "disputed": false },
+  { "id": "INV-1057", "customer": "Bluefin Foods", "amountCents": 480000, "daysOverdue": 12, "disputed": false },
+  { "id": "INV-1063", "customer": "Orion Clinics", "amountCents": 2210000, "daysOverdue": 71, "disputed": true },
+  { "id": "INV-1070", "customer": "Kestrel Retail", "amountCents": 95000, "daysOverdue": 5, "disputed": false },
+  { "id": "INV-1081", "customer": "Atlas Machinery", "amountCents": 3875000, "daysOverdue": 48, "disputed": false }
+]
