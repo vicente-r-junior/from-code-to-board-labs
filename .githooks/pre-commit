@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Low-cost local secret & large-file guard for this repo
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+[ -z "$staged" ] && exit 0
+
+while IFS= read -r file; do
+  [ -z "$file" ] && continue
+  base=$(basename "$file")
+
+  if [[ "$base" == .env* && "$base" != ".env.example" ]] || \
+     [[ "$base" == *.pem || "$base" == *.key || "$base" == *cookie* || "$base" == *token* ]]; then
+    echo "BLOCKED: sensitive filename staged: $file" >&2
+    exit 1
+  fi
+
+  if [ -f "$file" ]; then
+    size=$(wc -c < "$file")
+    if [ "$size" -gt 2097152 ]; then
+      echo "BLOCKED: file > 2 MB staged ($size bytes): $file" >&2
+      exit 1
+    fi
+  fi
+
+  if git show ":$file" 2>/dev/null | grep -Eq '(sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|ntn_[A-Za-z0-9]{20,}|sbp_[A-Za-z0-9]{20,}|BEGIN (RSA|EC|OPENSSH|PRIVATE) KEY)'; then
+    echo "BLOCKED: possible secret pattern detected in $file" >&2
+    exit 1
+  fi
+done <<< "$staged"

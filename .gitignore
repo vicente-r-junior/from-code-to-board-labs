@@ -1,0 +1,13 @@
+# Secrets (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS & tool artifacts
+.DS_Store
+__pycache__/
+.venv/
+node_modules/
+*.log
