@@ -1,26 +1,77 @@
 # From Code to Board · Labs
 
-The hands-on behind the **From Code to Board** shorts (YouTube + TikTok).
-One topic a week, five shorts. Every "Here's mine" in a video is something I actually ran. The code is here.
+The hands-on code behind the **From Code to Board** shorts (YouTube + TikTok).
 
-## How it works
+Every week has one topic about AI agents in real companies, told in five short videos.
+When a video says *"Here's mine"*, it means: I ran this myself. This repo is where that code lives, so you can run it too.
 
-- One folder per week: `week-NN-<topic>/`.
-- Inside, one folder per day: the idea in two lines, how to run it, and what I saw when I ran it.
-- Small on purpose. Each lab runs on a laptop in a few minutes, with no paid API unless the README says so.
-- Vendor-neutral where it can be: the same idea shown in more than one agent (Claude Code, Codex, OpenCode…).
+---
+
+## Start here: what is a harness?
+
+An AI agent is a model plus everything around it. That "everything around it" is the **harness**.
+
+Think of a new employee. Talent matters, but so do the onboarding guide, the checklist, the access badge and the
+manager who signs off. Take those away and even a great hire makes a mess. Agents are the same.
+
+A harness has four parts:
+
+```text
+            ┌───────────────────────── the harness ─────────────────────────┐
+            │                                                               │
+ task ──▶   │  GUIDES ──▶  [ the model acts ]  ──▶ SENSORS ──▶ REVIEW ──▶   │ ──▶ shipped
+            │  (what to do)        ▲                (did it work?) (who      │
+            │                      │                               signs?)  │
+            │                    KEYS  (what it is allowed to touch)        │
+            └───────────────────────────────────────────────────────────────┘
+```
+
+| Part | The question it answers | Example |
+|---|---|---|
+| **Guides** | What should the agent do, and never do? | a rules file, a hook that blocks a dangerous command |
+| **Sensors** | Did it actually work? | tests, a linter, a second model that checks the first |
+| **Keys** | What can it touch? | no production keys, read-only access, isolated environments |
+| **Review** | Who signs off before it ships? | a human, or an automatic gate based on risk |
+
+Guides act **before** the agent works. Sensors check **after**. Keys and review limit the damage when both fail.
+
+---
+
+## How this repo is organized
+
+```text
+week-01-harness/              one folder per week
+  README.md                   the week in one page: the idea, the five days, the sources
+  day1-guardrail/             one folder per day (one short = one lab)
+    README.md                 the idea · how to run it · what I saw when I ran it
+    ...                       the minimum code to see it work
+```
+
+Every lab follows the same three steps:
+
+1. **The idea** in two lines.
+2. **Run it**: copy-paste commands, a few minutes on a laptop.
+3. **What I saw**: the real output when I ran it. Not a polished demo.
 
 ## Weeks
 
-| Week | Topic | Status |
-|---|---|---|
-| 01 | [Harness](week-01-harness/) | outline, code coming |
+| Week | Topic | What you will learn | Status |
+|---|---|---|---|
+| 01 | [Harness](week-01-harness/) | the four parts above, one per day | outline, code coming |
+
+## What you need
+
+- A laptop with `git`, Python 3.11+ and Node 20+.
+- For some labs, a coding agent (Claude Code, Codex, OpenCode…). Each lab says which, and how to do the same in another one.
+- No paid API unless the lab says so, with the expected cost.
 
 ## Safety
 
-- No real keys, no company data. Everything runs against toy projects.
-- A local pre-commit hook blocks secrets and large files: `git config core.hooksPath .githooks`.
+- Labs only touch toy projects inside this repo. Never real databases, clouds or production systems.
+- No real keys or company data, ever.
+- A local hook blocks secrets and large files on every commit. Turn it on once after cloning:
+  `git config core.hooksPath .githooks`
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. Use it, copy it, teach with it. See [LICENSE](LICENSE).
